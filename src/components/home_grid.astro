@@ -67,7 +67,7 @@ const rows = [row1, row2, row3];
       <div class="grid-row">
         {row.map(({ series, image }) => (
           <a
-            href={`${base}series/${series.id}`}
+            href={`${base}series/${series.id}/`}
             class="grid-item"
             data-reveal
             style={`flex: ${image.width / image.height};`}

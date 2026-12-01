@@ -7,6 +7,8 @@ export default defineConfig({
   site: 'https://leslieheintz.com',
   base: '/',
   output: 'static',
+  // Pages build to /path/index.html, so link to /path/ to avoid a redirect
+  trailingSlash: 'always',
   compressHTML: true,
   integrations: [
     sitemap({

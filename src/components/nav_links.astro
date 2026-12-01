@@ -8,11 +8,11 @@ interface Props {
 }
 
 const { series, stagger = false } = Astro.props;
-// Built pages get a trailing slash (/series/japan/), the links don't
-const currentPath = Astro.url.pathname.replace(/(.)\/$/, '$1');
+// Links carry a trailing slash to match the built pages (/series/japan/)
+const currentPath = Astro.url.pathname;
 
-const seriesHref = (slug: string) => `${base}series/${slug}`;
-const aboutHref = `${base}about`;
+const seriesHref = (slug: string) => `${base}series/${slug}/`;
+const aboutHref = `${base}about/`;
 const index = (i: number) => (stagger ? `--i: ${i}` : undefined);
 ---
 
