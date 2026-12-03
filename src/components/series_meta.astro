@@ -36,8 +36,10 @@ const { title, date, description } = Astro.props;
     text-align: left;
   }
 
+  /* Same width as the title column of .meta-row, so the text stops before the date */
   .series-description {
     text-align: left;
+    max-width: calc((100% - 1rem) / 2);
   }
 
   @media (max-width: 768px) {
@@ -48,6 +50,10 @@ const { title, date, description } = Astro.props;
 
     .series-date {
       margin-top: 1rem;
+    }
+
+    .series-description {
+      max-width: none;
     }
   }
 </style>
