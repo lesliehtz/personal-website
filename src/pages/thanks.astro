@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/base_layout.astro';
+import { base, getSeriesNav } from '../utils/site';
+
+const seriesData = await getSeriesNav();
+---
+
+<BaseLayout
+  title="Thank you - Leslie Heintz"
+  description="Your message has been sent."
+  noindex={true}
+  series={seriesData}
+>
+  <div class="thanks">
+    <p class="lead" data-reveal>
+      Your message was sent successfully. Thank you for reaching out.
+    </p>
+    <p class="back" data-reveal>
+      <a href={base}><span class="arrow" aria-hidden="true">←</span> Back to the work</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .thanks {
+    max-width: 65ch;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .lead {
+    --reveal-offset: 0.1s;
+  }
+
+  .back {
+    margin-top: 2rem;
+    font-weight: 600;
+    --reveal-offset: 0.2s;
+  }
+
+  .back .arrow {
+    display: inline-block;
+    transition: translate 0.4s var(--ease-out);
+  }
+
+  .back a:hover .arrow,
+  .back a:focus-visible .arrow {
+    translate: -0.3rem 0;
+  }
+</style>

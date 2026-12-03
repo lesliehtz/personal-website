@@ -1,5 +1,5 @@
 ---
-import { base, contactEmail, type SeriesLink } from '../utils/site';
+import { base, type SeriesLink } from '../utils/site';
 
 interface Props {
   series: SeriesLink[];
@@ -13,6 +13,7 @@ const currentPath = Astro.url.pathname;
 
 const seriesHref = (slug: string) => `${base}series/${slug}/`;
 const aboutHref = `${base}about/`;
+const contactHref = `${base}contact/`;
 const index = (i: number) => (stagger ? `--i: ${i}` : undefined);
 ---
 
@@ -42,7 +43,9 @@ const index = (i: number) => (stagger ? `--i: ${i}` : undefined);
 </div>
 
 <div class="menu-section" style={index(series.length + 1)}>
-  <a href={`mailto:${contactEmail}`} class="contact-link">Contact</a>
+  <a href={contactHref} class:list={{ active: currentPath === contactHref }}>
+    Contact
+  </a>
 </div>
 
 <style>

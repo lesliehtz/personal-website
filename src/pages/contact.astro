@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/base_layout.astro';
+import { base, getSeriesNav } from '../utils/site';
+
+const seriesData = await getSeriesNav();
+
+// Web3Forms keys are public by design: they only allow sending to the owner's inbox
+const accessKey = '131a6a25-2d54-4393-a845-713b11578177';
+
+// Web3Forms needs an absolute URL to send visitors back to after a no-JS submit
+const thanksHref = `${base}thanks/`;
+const redirectUrl = new URL(thanksHref, Astro.site).href;
+---
+
+<BaseLayout
+  title="Contact - Leslie Heintz"
+  description="Get in touch with Leslie Heintz for collaborations, commissions, prints or just to say hello."
+  series={seriesData}
+>
+  <div class="contact-container">
+    <p class="intro" data-reveal>
+      For collaborations, commissions, prints, or just to say hello.
+    </p>
+
+    <form
+      id="contact-form"
+      class="contact-form"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      data-reveal
+    >
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="New message from leslieheintz.com" />
+      <input type="hidden" name="from_name" value="leslieheintz.com" />
+      <input type="hidden" name="redirect" value={redirectUrl} />
+      <!-- Honeypot: bots fill it, people never see it -->
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="submit">
+          <span class="submit-label">Send</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="status mono" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ thanksHref }}>
+  // Send in the background, then go to the thank-you page; without JS the form
+  // posts normally and Web3Forms redirects there itself
+  const form = document.getElementById('contact-form');
+  const status = form.querySelector('.status');
+  const button = form.querySelector('.submit');
+  const label = form.querySelector('.submit-label');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    label.textContent = 'Sending';
+    status.textContent = '';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message);
+
+      location.href = thanksHref;
+    } catch {
+      status.textContent = 'Something went wrong. Please try again.';
+      button.disabled = false;
+      label.textContent = 'Send';
+    }
+  });
+</script>
+
+<style>
+  .contact-container {
+    max-width: 65ch;
+  }
+
+  .intro {
+    margin-bottom: 3rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    --reveal-offset: 0.15s;
+  }
+
+  .botcheck {
+    display: none;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .field label {
+    color: var(--color-text);
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #d6d6d6;
+    padding: 0 0 0.6rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s var(--ease-out);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+    line-height: 1.4;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-bottom-color: var(--color-text-muted);
+  }
+
+  input:focus,
+  textarea:focus {
+    border-bottom-color: var(--color-text);
+  }
+
+  /* Keep autofill from painting the fields yellow */
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px var(--color-bg) inset;
+    -webkit-text-fill-color: var(--color-text);
+  }
+
+  .actions {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .submit {
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-text);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .submit .arrow {
+    display: inline-block;
+    transition: translate 0.4s var(--ease-out);
+  }
+
+  .submit:hover {
+    color: var(--color-hover);
+  }
+
+  .submit:hover .arrow,
+  .submit:focus-visible .arrow {
+    translate: 0.3rem 0;
+  }
+
+  .submit:focus-visible {
+    outline: 1px solid var(--color-text);
+    outline-offset: 0.4rem;
+  }
+
+  .submit:disabled {
+    color: var(--color-text-muted);
+    cursor: default;
+  }
+
+  .submit:disabled .arrow {
+    translate: none;
+  }
+
+</style>
