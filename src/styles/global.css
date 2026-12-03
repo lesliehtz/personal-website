@@ -1,3 +1,65 @@
+/* Timeless. Files live in public/fonts/timeless/ and are gitignored (the license
+   forbids a public repo). The deploy decrypts .github/fonts/timeless.tar.gz.enc
+   into that folder; without the TIMELESS_FONTS_KEY secret it falls back to Inter. */
+@font-face {
+  font-family: 'Timeless Grotesk';
+  src: url('/fonts/timeless/TimelessSans-GroteskRegular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Grotesk';
+  src: url('/fonts/timeless/TimelessSans-GroteskRegularItalic.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Grotesk';
+  src: url('/fonts/timeless/TimelessSans-GroteskSemibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Grotesk';
+  src: url('/fonts/timeless/TimelessSans-GroteskBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/timeless/TimelessSans-SansRegular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/timeless/TimelessSans-SansRegularItalic.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/timeless/TimelessSans-SansSemibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/timeless/TimelessSans-SansBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg: #fcfcfc;
   --color-text: #111;
@@ -6,6 +68,11 @@
 
   /* Motion: one easing, short distances, plays once */
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Swap 'Timeless Grotesk' for 'Timeless Sans' to compare the two styles */
+  --font-sans:
+    'Timeless Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
 }
 
 * {
@@ -16,27 +83,24 @@
 
 html {
   font-size: 16px;
+  /* Keep room for the scrollbar on every page, so short pages don't shift sideways */
+  scrollbar-gutter: stable;
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family:
-    'Inter',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: 1.2rem;
   line-height: 1.4;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.005em;
   color: var(--color-text);
 }
 
 h1 {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 3rem;
   line-height: 1;
@@ -44,7 +108,7 @@ h1 {
 }
 
 h2 {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1.2rem;
   line-height: 1.1;

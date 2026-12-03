@@ -1,11 +1,33 @@
 ---
 import type { ComponentProps } from 'astro/types';
+import { existsSync } from 'node:fs';
 import SEO from './SEO.astro';
+import { base } from '../utils/site';
 
 type Props = ComponentProps<typeof SEO>;
+
+// Preload the Timeless faces the page uses, so text is drawn in them from the start
+// instead of swapping in after a fallback (which makes the page jump on every click).
+// The files are gitignored, so only preload them where they exist.
+const timelessFaces = [
+  'TimelessSans-GroteskRegular.woff2',
+  'TimelessSans-GroteskSemibold.woff2',
+  'TimelessSans-GroteskBold.woff2',
+].filter((file) => existsSync(`public/fonts/timeless/${file}`));
 ---
 
 <SEO {...Astro.props} />
+{
+  timelessFaces.map((file) => (
+    <link
+      rel="preload"
+      href={`${base}fonts/timeless/${file}`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  ))
+}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

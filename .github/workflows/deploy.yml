@@ -41,6 +41,22 @@ jobs:
       - name: Type check
         run: npx --no-install astro check
 
+      # Timeless fonts can't sit in a public repo, so they're committed encrypted
+      # and decrypted here. Without the secret the build still works, using Inter.
+      - name: Decrypt Timeless fonts
+        env:
+          TIMELESS_FONTS_KEY: ${{ secrets.TIMELESS_FONTS_KEY }}
+        run: |
+          if [ -z "$TIMELESS_FONTS_KEY" ]; then
+            echo "::warning::TIMELESS_FONTS_KEY not set; building with fallback fonts"
+            exit 0
+          fi
+          mkdir -p public/fonts/timeless
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
+            -in .github/fonts/timeless.tar.gz.enc -pass env:TIMELESS_FONTS_KEY \
+            | tar -xzf - -C public/fonts/timeless
+          ls public/fonts/timeless
+
       - name: Build with Astro
         run: |
           npx --no-install astro build \
